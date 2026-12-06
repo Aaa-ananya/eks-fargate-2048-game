@@ -1,0 +1,65 @@
+﻿apiVersion: apps/v1
+kind: Deployment
+metadata:
+  annotations:
+    deployment.kubernetes.io/revision: "1"
+    kubectl.kubernetes.io/last-applied-configuration: |
+      {"apiVersion":"apps/v1","kind":"Deployment","metadata":{"annotations":{},"name":"deployment-2048","namespace":"game-2048"},"spec":{"replicas":5,"selector":{"matchLabels":{"app.kubernetes.io/name":"app-2048"}},"template":{"metadata":{"labels":{"app.kubernetes.io/name":"app-2048"}},"spec":{"containers":[{"image":"public.ecr.aws/l6m2t8p7/docker-2048:latest","imagePullPolicy":"Always","name":"app-2048","ports":[{"containerPort":80}]}]}}}}
+  creationTimestamp: "2026-12-06T10:58:54Z"
+  generation: 1
+  name: deployment-2048
+  namespace: game-2048
+  resourceVersion: "19000"
+  uid: 96661b5e-4c16-43cc-9240-b68b4dd2c8b8
+spec:
+  progressDeadlineSeconds: 600
+  replicas: 5
+  revisionHistoryLimit: 10
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: app-2048
+  strategy:
+    rollingUpdate:
+      maxSurge: 25%
+      maxUnavailable: 25%
+    type: RollingUpdate
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: app-2048
+    spec:
+      containers:
+      - image: public.ecr.aws/l6m2t8p7/docker-2048:latest
+        imagePullPolicy: Always
+        name: app-2048
+        ports:
+        - containerPort: 80
+          protocol: TCP
+        resources: {}
+        terminationMessagePath: /dev/termination-log
+        terminationMessagePolicy: File
+      dnsPolicy: ClusterFirst
+      restartPolicy: Always
+      schedulerName: default-scheduler
+      securityContext: {}
+      terminationGracePeriodSeconds: 30
+status:
+  availableReplicas: 5
+  conditions:
+  - lastTransitionTime: "2026-12-06T10:59:43Z"
+    lastUpdateTime: "2026-12-06T10:59:43Z"
+    message: Deployment has minimum availability.
+    reason: MinimumReplicasAvailable
+    status: "True"
+    type: Available
+  - lastTransitionTime: "2026-12-06T10:58:54Z"
+    lastUpdateTime: "2026-12-06T10:59:44Z"
+    message: ReplicaSet "deployment-2048-8cf859659" has successfully progressed.
+    reason: NewReplicaSetAvailable
+    status: "True"
+    type: Progressing
+  observedGeneration: 1
+  readyReplicas: 5
+  replicas: 5
+  terminatingReplicas: 0
+  updatedReplicas: 5

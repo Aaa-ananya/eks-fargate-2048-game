@@ -1,0 +1,41 @@
+﻿apiVersion: v1
+items:
+- apiVersion: elbv2.k8s.aws/v1beta1
+  kind: TargetGroupBinding
+  metadata:
+    annotations:
+      elbv2.k8s.aws/checkpoint: sK-lPGLXm7nl3EV5nd0Oxt3z0VlbaRz0fKK4A0kpgVI/ihPivd2Z3amVXaI5vLeRQtGmLOO8w8maD6jGZFEO3kA
+      elbv2.k8s.aws/checkpoint-timestamp: "1796558526"
+    creationTimestamp: "2026-12-06T12:02:05Z"
+    finalizers:
+    - elbv2.k8s.aws/resources
+    generation: 1
+    labels:
+      ingress.k8s.aws/stack-name: ingress-2048
+      ingress.k8s.aws/stack-namespace: game-2048
+    name: k8s-game2048-service2-df869f847a
+    namespace: game-2048
+    resourceVersion: "35386"
+    uid: d3999e10-6c24-46c8-9e11-9beb029725a8
+  spec:
+    ipAddressType: ipv4
+    networking:
+      ingress:
+      - from:
+        - securityGroup:
+            groupID: sg-0c33d75afb6515671
+        ports:
+        - port: 80
+          protocol: TCP
+    serviceRef:
+      name: service-2048
+      port: 80
+    targetGroupARN: arn:aws:elasticloadbalancing:ap-southeast-2:658999323016:targetgroup/k8s-game2048-service2-df869f847a/3ec111131069e8a6
+    targetGroupProtocol: HTTP
+    targetType: ip
+    vpcID: vpc-0daa9cf9162514fd8
+  status:
+    observedGeneration: 1
+kind: List
+metadata:
+  resourceVersion: ""
