@@ -186,4 +186,4 @@ AWS resources such as EKS clusters, Application Load Balancers, NAT Gateways and
 
 ## Author
 
-Add your name, GitHub profile and LinkedIn profile here if you want them displayed publicly.
+Ananya Kaushik
